@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> AMRUTHA PUBLIC SCHOOL Student Election</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="animated-bg" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <button
+          type="button"
+          id="result-icon"
+          class="result-icon-button"
+          aria-label="Teacher result login"
+          title="Teacher result login"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div>
+          <p class="eyebrow">AMRUTHA PUBLIC SCHOOL</p>
+          <h1 id="page-title">School Parliament Election - 2026-27</h1>
+          <p class="intro">
+            Choose one candidate for each position and submit the ballot. The
+            next student can vote from the same screen.
+          </p>
+        </div>
+      </section>
+
+      <section class="stats" aria-live="polite">
+        <div>
+          <span>Voting</span>
+          <strong>Open</strong>
+        </div>
+        <div>
+          <span>Positions</span>
+          <strong>2</strong>
+        </div>
+        <div>
+          <span>Candidates</span>
+          <strong>10</strong>
+        </div>
+      </section>
+
+      <section id="vote-status" class="success-message" aria-live="polite" hidden>
+        <strong>Vote successfully submitted.</strong>
+        <span>The next student can vote now.</span>
+      </section>
+
+      <form id="vote-form" class="ballot" autocomplete="off">
+        <div id="positions" class="positions"></div>
+
+        <div class="actions">
+          <button type="submit" class="primary-button">Submit Vote</button>
+        </div>
+      </form>
+
+      <section
+        id="teacher-login"
+        class="teacher-login"
+        aria-labelledby="teacher-login-title"
+        hidden
+      >
+        <div>
+          <p class="eyebrow">Teacher Only</p>
+          <h2 id="teacher-login-title">Result Password</h2>
+        </div>
+        <form id="result-login-form" class="teacher-login-form">
+          <label>
+            Password
+            <input id="result-password" type="password" required />
+          </label>
+          <button type="submit" class="primary-button">Open Results</button>
+          <p id="login-error" class="login-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="results" class="results" aria-labelledby="results-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Live Result</p>
+            <h2 id="results-title">Election Results</h2>
+            <p class="result-total">
+              Total votes: <strong id="ballot-count">0</strong>
+            </p>
+          </div>
+          <div class="result-actions">
+            <button type="button" id="hide-results" class="ghost-button">
+              Hide
+            </button>
+            <button type="button" id="reset-results" class="ghost-button">
+              Reset All
+            </button>
+          </div>
+        </div>
+        <div id="result-list" class="result-list"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
